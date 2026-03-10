@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever & Always — Wedding Planner</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root {
+  --bg: #f8f4ef;
+  --sidebar-bg: #1e1614;
+  --sidebar-w: 240px;
+  --cream: #faf7f2;
+  --parchment: #ede6d6;
+  --blush: #e8c4b0;
+  --rose: #c27b5e;
+  --deep-rose: #9a4f35;
+  --gold: #c9a052;
+  --gold-light: #e8d19a;
+  --mauve: #8b6b6b;
+  --sage: #7a9e7a;
+  --charcoal: #2e2424;
+  --dark: #160f0d;
+  --border: rgba(201,160,82,0.22);
+  --card-bg: #ffffff;
+  --text-muted: #9a8080;
+  --shadow-sm: 0 1px 8px rgba(46,36,36,0.08);
+  --shadow-md: 0 4px 20px rgba(46,36,36,0.12);
+  --shadow-lg: 0 8px 40px rgba(46,36,36,0.18);
+  --radius: 4px;
+  --transition: 0.22s cubic-bezier(.4,0,.2,1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--charcoal);
+  min-height: 100vh;
+  display: flex;
+  overflow-x: hidden;
+}
+
+/* ─── SIDEBAR ─────────────────────────────── */
+#sidebar {
+  width: var(--sidebar-w);
+  min-height: 100vh;
+  background: var(--sidebar-bg);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  z-index: 100;
+  transition: width var(--transition);
+  overflow: hidden;
+}
+#sidebar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c9a052' fill-opacity='0.04'%3E%3Cpath d='M20 20.5V18H0v5h5v5H0v5h20v-2.5c2.5 0 4.5-2 4.5-4.5s-2-4.5-4.5-4.5zM20 32H0v-5h5v-5H0V18h18.5c.3 1.4 1.1 2.6 2.3 3.4-.1.4-.1.8-.1 1.1C20.7 25 20 28.3 20 32z'/%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.sidebar-brand {
+  padding: 28px 22px 22px;
+  border-bottom: 1px solid rgba(201,160,82,0.12);
+  position: relative;
+}
+.sidebar-brand .rings {
+  font-size: 1.4rem;
+  margin-bottom: 6px;
+  display: block;
+}
+.sidebar-brand h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--gold-light);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.sidebar-brand h1 em { color: var(--gold); font-style: italic; }
+.sidebar-brand p {
+  font-size: 0.58rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(232,209,154,0.4);
+  margin-top: 5px;
+  white-space: nowrap;
+}
+
+.nav-section-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(201,160,82,0.4);
+  padding: 20px 22px 8px;
+  font-weight: 400;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 22px;
+  cursor: pointer;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  transition: background var(--transition);
+  position: relative;
+  white-space: nowrap;
+}
+.nav-item::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--gold);
+  transform: scaleY(0);
+  transition: transform var(--transition);
+  border-radius: 0 2px 2px 0;
+}
+.nav-item:hover { background: rgba(201,160,82,0.06); }
+.nav-item.active { background: rgba(201,160,82,0.1); }
+.nav-item.active::before { transform: scaleY(1); }
+.nav-icon {
+  width: 30px; height: 30px;
+  border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+.nav-item .nav-icon { background: rgba(255,255,255,0.06); color: var(--text-muted); }
+.nav-item:hover .nav-icon, .nav-item.active .nav-icon { background: rgba(201,160,82,0.15); color: var(--gold); }
+.nav-label { font-size: 0.8rem; font-weight: 300; color: rgba(232,213,180,0.6); transition: color var(--transition); }
+.nav-item:hover .nav-label, .nav-item.active .nav-label { color: var(--gold-light); }
+.nav-badge {
+  margin-left: auto;
+  background: var(--deep-rose);
+  color: #fff;
+  font-size: 0.58rem;
+  font-weight: 400;
+  padding: 2px 7px;
+  border-radius: 20px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 16px 22px;
+  border-top: 1px solid rgba(201,160,82,0.1);
+}
+.btn-export-sidebar {
+  width: 100%;
+  background: rgba(201,160,82,0.12);
+  border: 1px solid rgba(201,160,82,0.25);
+  color: var(--gold-light);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: all var(--transition);
+  display: flex; align-items: center; gap: 8px;
+  white-space: nowrap;
+}
+.btn-export-sidebar:hover { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+
+/* ─── MAIN CONTENT ────────────────────────── */
+#main-content {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── TOP BAR ─────────────────────────────── */
+#topbar {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: var(--shadow-sm);
+}
+.topbar-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--charcoal);
+}
+.topbar-title span { color: var(--rose); font-style: italic; }
+.topbar-right { display: flex; align-items: center; gap: 14px; }
+.save-status {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  display: flex; align-items: center; gap: 5px;
+}
+.save-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sage); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.4} }
+.save-dot.saving { background: var(--gold); }
+.save-dot.error { background: #c44; animation: none; }
+
+/* ─── PAGE AREA ───────────────────────────── */
+#page-area { padding: 28px 32px; flex: 1; }
+.tab-panel { display: none; animation: fadeUp 0.3s ease; }
+.tab-panel.active { display: block; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+
+/* ─── SECTION HEADER ──────────────────────── */
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.section-title h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--charcoal);
+  line-height: 1;
+}
+.section-title p {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 5px;
+}
+.section-header-actions { display: flex; gap: 10px; align-items: center; }
+
+/* ─── STATS CARDS ─────────────────────────── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow var(--transition);
+}
+.stat-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--rose), var(--gold));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition);
+}
+.stat-card:hover { box-shadow: var(--shadow-md); }
+.stat-card:hover::after { transform: scaleX(1); }
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: var(--deep-rose);
+  line-height: 1;
+}
+.stat-lbl {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ─── BUTTONS ─────────────────────────────── */
+.btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 10px 22px;
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius);
+  transition: all var(--transition);
+  display: inline-flex; align-items: center; gap: 6px;
+  white-space: nowrap;
+}
+.btn-primary { background: var(--deep-rose); color: #fff; }
+.btn-primary:hover { background: var(--rose); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(154,79,53,0.3); }
+.btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--mauve); }
+.btn-ghost:hover { border-color: var(--mauve); color: var(--charcoal); }
+.btn-gold { background: var(--gold); color: var(--dark); }
+.btn-gold:hover { background: var(--gold-light); }
+.btn-sm { font-size: 0.62rem; padding: 6px 12px; letter-spacing: 0.1em; }
+.btn-icon { padding: 7px 10px; }
+
+/* ─── TABLE ───────────────────────────────── */
+.table-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.table-responsive { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+thead { background: linear-gradient(135deg, var(--dark) 0%, #2e1c18 100%); }
+thead th {
+  padding: 13px 16px;
+  text-align: left;
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  white-space: nowrap;
+}
+tbody tr {
+  border-bottom: 1px solid rgba(201,160,82,0.08);
+  transition: background var(--transition);
+}
+tbody tr:hover { background: rgba(232,196,176,0.06); }
+tbody tr:last-child { border-bottom: none; }
+tbody td { padding: 13px 16px; vertical-align: middle; }
+.td-muted { color: var(--text-muted); font-size: 0.75rem; }
+.td-actions { display: flex; gap: 6px; }
+
+/* ─── BADGES ──────────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center;
+  padding: 3px 10px;
+  font-size: 0.58rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 20px;
+}
+.badge-family { background: #f0e8f8; color: #6b3a9a; }
+.badge-friends { background: #e0eff8; color: #1a6a9a; }
+.badge-principal { background: #fef3d0; color: #8a6010; }
+.badge-secondary { background: #d8f4e8; color: #1a7a4a; }
+.badge-special { background: #fde8f4; color: #8a1a6a; }
+.badge-not-started { background: #f0ece8; color: #6a5040; }
+.badge-in-progress { background: #e0eeff; color: #2040aa; }
+.badge-completed { background: #d8f4d8; color: #1a6a1a; }
+.badge-cancelled { background: #fde8e8; color: #9a2020; }
+
+/* ─── PAGINATION ──────────────────────────── */
+.pagination-wrap { display: flex; align-items: center; justify-content: flex-end; gap: 4px; padding: 14px 16px; border-top: 1px solid var(--border); background: rgba(248,244,239,0.5); }
+.pg-btn {
+  width: 32px; height: 32px;
+  border: 1px solid var(--border);
+  background: transparent;
+  border-radius: var(--radius);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  cursor: pointer;
+  color: var(--charcoal);
+  transition: all var(--transition);
+  display: flex; align-items: center; justify-content: center;
+}
+.pg-btn:hover { background: var(--parchment); }
+.pg-btn.active { background: var(--deep-rose); color: #fff; border-color: var(--deep-rose); }
+.pg-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.pg-info { font-size: 0.68rem; color: var(--text-muted); margin-right: 6px; }
+
+/* ─── MODAL ───────────────────────────────── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(22,15,13,0.72);
+  z-index: 1000;
+  align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--card-bg);
+  width: 92%; max-width: 530px;
+  max-height: 92vh; overflow-y: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  animation: modalIn 0.28s cubic-bezier(.4,0,.2,1);
+  position: relative;
+}
+@keyframes modalIn { from{opacity:0;transform:scale(.95) translateY(20px)} to{opacity:1;transform:none} }
+.modal-header {
+  padding: 28px 30px 0;
+  position: sticky; top: 0;
+  background: var(--card-bg);
+  z-index: 1;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.modal-header h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.55rem;
+  font-weight: 400;
+  color: var(--charcoal);
+}
+.modal-header p { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-top: 4px; }
+.modal-close {
+  position: absolute; top: 16px; right: 20px;
+  width: 28px; height: 28px;
+  border: 1px solid var(--border); border-radius: 50%;
+  background: none; cursor: pointer;
+  color: var(--text-muted); font-size: 0.9rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition);
+}
+.modal-close:hover { background: var(--parchment); color: var(--charcoal); }
+.modal-body { padding: 24px 30px; }
+.modal-footer { padding: 16px 30px 24px; display: flex; gap: 10px; justify-content: flex-end; border-top: 1px solid var(--border); }
+
+/* ─── FORM ────────────────────────────────── */
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mauve);
+  margin-bottom: 6px;
+}
+.form-control {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--cream);
+  padding: 10px 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  color: var(--charcoal);
+  outline: none;
+  border-radius: var(--radius);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.form-control:focus { border-color: var(--rose); box-shadow: 0 0 0 3px rgba(194,123,94,0.1); }
+.form-control::placeholder { color: rgba(138,107,107,0.5); }
+textarea.form-control { resize: vertical; min-height: 72px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-hint { font-size: 0.62rem; color: var(--text-muted); margin-top: 4px; }
+
+/* ─── TOAST ───────────────────────────────── */
+#toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; }
+.toast {
+  background: var(--dark);
+  color: var(--gold-light);
+  padding: 12px 18px;
+  border-radius: var(--radius);
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  box-shadow: var(--shadow-lg);
+  display: flex; align-items: center; gap: 10px;
+  min-width: 220px;
+  animation: toastIn 0.25s ease, toastOut 0.3s ease 2.7s forwards;
+}
+.toast.success .ti { color: var(--sage); }
+.toast.error .ti { color: #e87070; }
+@keyframes toastIn { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:none} }
+@keyframes toastOut { to{opacity:0;transform:translateX(20px)} }
+
+/* ─── GUEST TABLE ORGANIZER ───────────────── */
+.organizer-section { margin-top: 36px; }
+.organizer-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.organizer-header h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 400; color: var(--charcoal); }
+.organizer-header p { font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-top: 4px; }
+.organizer-controls { display: flex; align-items: center; gap: 10px; }
+.num-input-small {
+  width: 64px;
+  border: 1px solid var(--border);
+  background: var(--cream);
+  padding: 8px 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  color: var(--charcoal);
+  border-radius: var(--radius);
+  outline: none;
+  text-align: center;
+}
+.tables-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.table-org-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition);
+}
+.table-org-card:hover { box-shadow: var(--shadow-md); }
+.table-org-header {
+  background: linear-gradient(135deg, var(--dark), #2e1c18);
+  padding: 11px 14px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.table-org-header span { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--gold-light); font-weight: 400; }
+.table-cap-badge { font-size: 0.58rem; letter-spacing: 0.1em; background: rgba(201,160,82,0.2); color: var(--gold); padding: 2px 8px; border-radius: 20px; }
+.table-org-body { padding: 10px 14px; }
+.seat-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 5px 0;
+  border-bottom: 1px dashed rgba(201,160,82,0.1);
+  font-size: 0.78rem;
+  gap: 6px;
+}
+.seat-row:last-child { border-bottom: none; }
+.seat-name-text { color: var(--charcoal); flex: 1; }
+.seat-empty-text { color: rgba(138,107,107,0.4); font-style: italic; font-size: 0.7rem; flex: 1; }
+.assign-sel {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.68rem;
+  color: var(--charcoal);
+  padding: 3px 6px;
+  border-radius: var(--radius);
+  max-width: 160px;
+  outline: none;
+  cursor: pointer;
+}
+.unassign-btn {
+  width: 20px; height: 20px;
+  border: none; background: rgba(200,100,80,0.1); color: #c87050;
+  border-radius: 50%; cursor: pointer; font-size: 0.65rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: background var(--transition);
+  flex-shrink: 0;
+}
+.unassign-btn:hover { background: rgba(200,100,80,0.25); }
+
+/* ─── EXPENSE TOTAL BAR ───────────────────── */
+.total-bar {
+  background: linear-gradient(135deg, var(--dark), #2e1c18);
+  padding: 16px 22px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.total-bar-label { font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(232,209,154,0.6); }
+.total-bar-amount { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 400; color: var(--gold); }
+
+/* ─── PROGRAM TIMELINE ────────────────────── */
+.timeline-wrap { position: relative; padding-left: 90px; }
+.timeline-line {
+  position: absolute;
+  left: 78px; top: 20px; bottom: 20px;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--border) 10%, var(--border) 90%, transparent);
+}
+.timeline-item { display: flex; align-items: flex-start; margin-bottom: 20px; position: relative; }
+.timeline-time {
+  position: absolute;
+  left: -90px; top: 12px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  color: var(--deep-rose);
+  width: 75px;
+  text-align: right;
+  line-height: 1.2;
+}
+.timeline-dot {
+  width: 11px; height: 11px;
+  border: 2px solid var(--rose);
+  background: var(--card-bg);
+  border-radius: 50%;
+  position: absolute;
+  left: -5px; top: 14px;
+  z-index: 1;
+  transition: all var(--transition);
+}
+.timeline-item:hover .timeline-dot { background: var(--rose); transform: scale(1.2); }
+.timeline-body {
+  flex: 1;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 13px 16px;
+  margin-left: 16px;
+  transition: box-shadow var(--transition);
+}
+.timeline-item:hover .timeline-body { box-shadow: var(--shadow-md); }
+.timeline-desc { font-size: 0.85rem; color: var(--charcoal); line-height: 1.5; }
+.timeline-actions { display: flex; gap: 6px; margin-top: 8px; }
+
+/* ─── CHECKLIST ───────────────────────────── */
+.checklist-container { display: flex; flex-direction: column; gap: 10px; }
+.checklist-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  display: flex; align-items: flex-start; gap: 14px;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.checklist-item::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--border);
+  transition: background var(--transition);
+}
+.checklist-item.checked { background: rgba(122,158,122,0.06); }
+.checklist-item.checked::before { background: var(--sage); }
+.checklist-checkbox {
+  width: 20px; height: 20px;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+  appearance: none;
+  background: var(--cream);
+  transition: all var(--transition);
+  margin-top: 1px;
+  position: relative;
+}
+.checklist-checkbox:checked {
+  background: var(--sage);
+  border-color: var(--sage);
+}
+.checklist-checkbox:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  color: white;
+  font-size: 0.75rem;
+  line-height: 1;
+}
+.checklist-content { flex: 1; }
+.checklist-name { font-size: 0.88rem; font-weight: 400; color: var(--charcoal); transition: all var(--transition); }
+.checklist-item.checked .checklist-name { text-decoration: line-through; color: var(--text-muted); }
+.checklist-desc { font-size: 0.75rem; color: var(--text-muted); margin-top: 3px; }
+.checklist-category {
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 5px;
+}
+.checklist-actions { display: flex; gap: 5px; }
+.checklist-filters { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+.filter-pill {
+  padding: 5px 14px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  border-radius: 20px;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mauve);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.filter-pill:hover, .filter-pill.active { background: var(--deep-rose); color: #fff; border-color: var(--deep-rose); }
+.checklist-progress {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 20px;
+}
+.progress-bar-wrap { flex: 1; height: 6px; background: var(--parchment); border-radius: 3px; overflow: hidden; }
+.progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--rose), var(--gold)); border-radius: 3px; transition: width 0.5s ease; }
+.progress-label { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); min-width: 80px; text-align: right; }
+.progress-pct { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--deep-rose); min-width: 46px; }
+
+/* ─── VENDORS ─────────────────────────────── */
+.vendor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.vendor-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition);
+}
+.vendor-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.vendor-card-top {
+  background: linear-gradient(135deg, var(--dark), #3a1e18);
+  padding: 16px 18px;
+  position: relative;
+}
+.vendor-card-top::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.vendor-name { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; color: var(--gold-light); }
+.vendor-product { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(232,209,154,0.5); margin-top: 3px; }
+.vendor-card-body { padding: 16px 18px; }
+.vendor-detail { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 9px; font-size: 0.8rem; }
+.vendor-detail-icon { color: var(--rose); width: 16px; flex-shrink: 0; margin-top: 1px; font-size: 0.75rem; }
+.vendor-detail-text { color: var(--charcoal); }
+.vendor-detail-text a { color: var(--rose); text-decoration: none; font-size: 0.75rem; }
+.vendor-detail-text a:hover { text-decoration: underline; }
+.vendor-price { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--deep-rose); }
+.vendor-card-footer { padding: 10px 18px; border-top: 1px solid var(--border); display: flex; gap: 6px; justify-content: flex-end; background: rgba(248,244,239,0.5); }
+
+/* ─── EMPTY STATE ─────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+.empty-state .es-icon { font-size: 2.8rem; margin-bottom: 14px; opacity: 0.3; display: block; }
+.empty-state h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 400; color: var(--mauve); margin-bottom: 6px; }
+.empty-state p { font-size: 0.78rem; }
+
+/* ─── SEARCH BAR ──────────────────────────── */
+.search-wrap { position: relative; }
+.search-wrap i { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.8rem; pointer-events: none; }
+.search-input {
+  border: 1px solid var(--border);
+  background: var(--cream);
+  padding: 9px 14px 9px 32px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  color: var(--charcoal);
+  border-radius: var(--radius);
+  outline: none;
+  width: 220px;
+  transition: all var(--transition);
+}
+.search-input:focus { border-color: var(--rose); width: 260px; }
+
+/* ─── RESPONSIVE ──────────────────────────── */
+@media (max-width: 900px) {
+  :root { --sidebar-w: 60px; }
+  .sidebar-brand h1, .sidebar-brand p, .nav-label, .nav-section-label, .btn-export-sidebar span { display: none; }
+  .nav-item { justify-content: center; padding: 12px; }
+  .nav-icon { width: 36px; height: 36px; font-size: 1rem; }
+  .sidebar-footer { padding: 12px 8px; }
+  .btn-export-sidebar { justify-content: center; padding: 10px; }
+  #page-area { padding: 18px; }
+}
+@media (max-width: 640px) {
+  .form-row { grid-template-columns: 1fr; }
+  .vendor-grid { grid-template-columns: 1fr; }
+  .tables-grid { grid-template-columns: 1fr; }
+  #topbar { padding: 12px 18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── SIDEBAR ─────────────────────────────── -->
+<aside id="sidebar">
+  <div class="sidebar-brand">
+    <span class="rings">💍</span>
+    <h1>Forever <em>&</em> Always</h1>
+    <p>Wedding Planner</p>
+  </div>
+
+  <div class="nav-section-label">Planning</div>
+
+  <button class="nav-item active" onclick="switchTab('guests',this)" id="nav-guests">
+    <div class="nav-icon"><i class="fa-solid fa-users"></i></div>
+    <span class="nav-label">Guest List</span>
+    <span class="nav-badge" id="badge-guests">0</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('tasks',this)" id="nav-tasks">
+    <div class="nav-icon"><i class="fa-solid fa-list-check"></i></div>
+    <span class="nav-label">To-Do Tasks</span>
+    <span class="nav-badge" id="badge-tasks">0</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('checklist',this)" id="nav-checklist">
+    <div class="nav-icon"><i class="fa-solid fa-square-check"></i></div>
+    <span class="nav-label">Checklist</span>
+    <span class="nav-badge" id="badge-checklist">0</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('program',this)" id="nav-program">
+    <div class="nav-icon"><i class="fa-solid fa-calendar-days"></i></div>
+    <span class="nav-label">Program</span>
+    <span class="nav-badge" id="badge-program">0</span>
+  </button>
+
+  <div class="nav-section-label">Finance</div>
+
+  <button class="nav-item" onclick="switchTab('expenses',this)" id="nav-expenses">
+    <div class="nav-icon"><i class="fa-solid fa-receipt"></i></div>
+    <span class="nav-label">Expenses</span>
+    <span class="nav-badge" id="badge-expenses">0</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('vendors',this)" id="nav-vendors">
+    <div class="nav-icon"><i class="fa-solid fa-store"></i></div>
+    <span class="nav-label">Vendors</span>
+    <span class="nav-badge" id="badge-vendors">0</span>
+  </button>
+
+  <div class="sidebar-footer">
+    <button class="btn-export-sidebar" onclick="exportToExcel()">
+      <i class="fa-solid fa-file-excel"></i>
+      <span>Export Excel</span>
+    </button>
+  </div>
+</aside>
+
+<!-- ─── MAIN ──────────────────────────────── -->
+<div id="main-content">
+  <div id="topbar">
+    <div class="topbar-title" id="topbar-title">Guest <span>List</span></div>
+    <div class="topbar-right">
+      <div class="save-status">
+        <div class="save-dot" id="save-dot"></div>
+        <span id="save-status-text">All saved</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-area">
+
+    <!-- ══ GUESTS ══════════════════════════════ -->
+    <div id="tab-guests" class="tab-panel active">
+      <div class="section-header">
+        <div class="section-title">
+          <h2>Guest List</h2>
+          <p>Manage &amp; organize your wedding guests</p>
+        </div>
+        <div class="section-header-actions">
+          <div class="search-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input class="search-input" type="text" placeholder="Search guests…" oninput="searchGuests(this.value)">
+          </div>
+          <button class="btn btn-primary" onclick="openModal('guest-modal')"><i class="fa-solid fa-plus"></i> Add Guest</button>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="guest-stats">
+        <div class="stat-card"><div class="stat-num" id="stat-total">0</div><div class="stat-lbl">Total Guests</div></div>
+        <div class="stat-card"><div class="stat-num" id="stat-family">0</div><div class="stat-lbl">Family</div></div>
+        <div class="stat-card"><div class="stat-num" id="stat-friends">0</div><div class="stat-lbl">Friends</div></div>
+        <div class="stat-card"><div class="stat-num" id="stat-sponsors">0</div><div class="stat-lbl">Sponsors</div></div>
+        <div class="stat-card"><div class="stat-num" id="stat-special">0</div><div class="stat-lbl">Special</div></div>
+        <div class="stat-card"><div class="stat-num" id="stat-seated">0</div><div class="stat-lbl">Seated</div></div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-responsive">
+          <table>
+            <thead><tr>
+              <th style="width:44px">#</th>
+              <th>Guest Name</th>
+              <th>Category</th>
+              <th>Table</th>
+              <th>Actions</th>
+            </tr></thead>
+            <tbody id="guest-tbody"></tbody>
+          </table>
+        </div>
+        <div class="pagination-wrap" id="guest-pagination"></div>
+      </div>
+
+      <!-- TABLE ORGANIZER -->
+      <div class="organizer-section">
+        <div class="organizer-header">
+          <div>
+            <h3>Table Organizer</h3>
+            <p>8 persons max per table</p>
+          </div>
+          <div class="organizer-controls">
+            <label style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted)">Tables:</label>
+            <input class="num-input-small" type="number" id="num-tables" value="5" min="1" max="100">
+            <button class="btn btn-ghost btn-sm" onclick="renderTableOrganizer()"><i class="fa-solid fa-rotate"></i> Update</button>
+          </div>
+        </div>
+        <div class="tables-grid" id="tables-grid"></div>
+      </div>
+    </div>
+
+    <!-- ══ TASKS ════════════════════════════════ -->
+    <div id="tab-tasks" class="tab-panel">
+      <div class="section-header">
+        <div class="section-title">
+          <h2>To-Do Tasks</h2>
+          <p>Track every preparation task</p>
+        </div>
+        <div class="section-header-actions">
+          <select class="form-control" style="width:160px;padding:9px 14px;font-size:0.78rem" onchange="filterTasks(this.value)">
+            <option value="">All Status</option>
+            <option value="Not Started">Not Started</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+          <button class="btn btn-primary" onclick="openModal('task-modal')"><i class="fa-solid fa-plus"></i> Add Task</button>
+        </div>
+      </div>
+      <div class="table-card">
+        <div class="table-responsive">
+          <table>
+            <thead><tr>
+              <th style="width:44px">#</th>
+              <th>Task Name</th>
+              <th>Description</th>
+              <th>Status</th>
+              <th>Target Date</th>
+              <th>Actions</th>
+            </tr></thead>
+            <tbody id="task-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="task-empty" class="empty-state" style="display:none">
+        <span class="es-icon">✅</span>
+        <h4>No tasks yet</h4>
+        <p>Start adding your wedding preparation tasks</p>
+      </div>
+    </div>
+
+    <!-- ══ CHECKLIST ════════════════════════════ -->
+    <div id="tab-checklist" class="tab-panel">
+      <div class="section-header">
+        <div class="section-title">
+          <h2>Wedding Checklist</h2>
+          <p>Keep track of everything that needs to be done</p>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('checklist-modal')"><i class="fa-solid fa-plus"></i> Add Item</button>
+      </div>
+
+      <div class="checklist-progress">
+        <div class="progress-pct" id="cl-pct">0%</div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="cl-bar" style="width:0%"></div></div>
+        <div class="progress-label" id="cl-label">0 of 0 done</div>
+      </div>
+
+      <div class="checklist-filters" id="cl-filters">
+        <button class="filter-pill active" onclick="filterChecklist('', this)">All</button>
+        <button class="filter-pill" onclick="filterChecklist('Pending', this)">Pending</button>
+        <button class="filter-pill" onclick="filterChecklist('Done', this)">Done</button>
+        <button class="filter-pill" onclick="filterChecklist('Venue', this)">Venue</button>
+        <button class="filter-pill" onclick="filterChecklist('Catering', this)">Catering</button>
+        <button class="filter-pill" onclick="filterChecklist('Attire', this)">Attire</button>
+        <button class="filter-pill" onclick="filterChecklist('Photography', this)">Photography</button>
+        <button class="filter-pill" onclick="filterChecklist('Decor', this)">Décor</button>
+        <button class="filter-pill" onclick="filterChecklist('Logistics', this)">Logistics</button>
+        <button class="filter-pill" onclick="filterChecklist('Other', this)">Other</button>
+      </div>
+
+      <div class="checklist-container" id="checklist-container"></div>
+      <div id="checklist-empty" class="empty-state" style="display:none">
+        <span class="es-icon">☑️</span>
+        <h4>Checklist is empty</h4>
+        <p>Add items to track everything for your big day</p>
+      </div>
+    </div>
+
+    <!-- ══ EXPENSES ══════════════════════════════ -->
+    <div id="tab-expenses" class="tab-panel">
+      <div class="section-header">
+        <div class="section-title">
+          <h2>Expenses &amp; Suppliers</h2>
+          <p>Track all wedding costs and supplier info</p>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('expense-modal')"><i class="fa-solid fa-plus"></i> Add Expense</button>
+      </div>
+      <div class="table-card">
+        <div class="table-responsive">
+          <table>
+            <thead><tr>
+              <th style="width:44px">#</th>
+              <th>Expense Name</th>
+              <th>Description</th>
+              <th>Cost</th>
+              <th>Supplier</th>
+              <th>Contact</th>
+              <th>Actions</th>
+            </tr></thead>
+            <tbody id="expense-tbody"></tbody>
+          </table>
+        </div>
+        <div class="total-bar">
+          <span class="total-bar-label">Total Wedding Budget</span>
+          <span class="total-bar-amount" id="expense-total">₱ 0.00</span>
+        </div>
+      </div>
+      <div id="expense-empty" class="empty-state" style="display:none">
+        <span class="es-icon">💰</span>
+        <h4>No expenses logged</h4>
+        <p>Start tracking your wedding budget</p>
+      </div>
+    </div>
+
+    <!-- ══ PROGRAM ════════════════════════════ -->
+    <div id="tab-program" class="tab-panel">
+      <div class="section-header">
+        <div class="section-title">
+          <h2>Program Planner</h2>
+          <p>Build your wedding day timeline</p>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('program-modal')"><i class="fa-solid fa-plus"></i> Add Activity</button>
+      </div>
+      <div class="timeline-wrap">
+        <div class="timeline-line"></div>
+        <div id="program-timeline"></div>
+      </div>
+      <div id="program-empty" class="empty-state">
+        <span class="es-icon">🕐</span>
+        <h4>No activities yet</h4>
+        <p>Start building your wedding day timeline</p>
+      </div>
+    </div>
+
+    <!-- ══ VENDORS ════════════════════════════ -->
+    <div id="tab-vendors" class="tab-panel">
+      <div class="section-header">
+        <div class="section-title">
+          <h2>Vendors &amp; Suppliers</h2>
+          <p>Manage all your wedding vendors</p>
+        </div>
+        <div class="section-header-actions">
+          <div class="search-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input class="search-input" type="text" placeholder="Search vendors…" oninput="searchVendors(this.value)">
+          </div>
+          <button class="btn btn-primary" onclick="openModal('vendor-modal')"><i class="fa-solid fa-plus"></i> Add Vendor</button>
+        </div>
+      </div>
+      <div class="vendor-grid" id="vendor-grid"></div>
+      <div id="vendor-empty" class="empty-state">
+        <span class="es-icon">🏪</span>
+        <h4>No vendors added</h4>
+        <p>Add your wedding vendors and suppliers</p>
+      </div>
+    </div>
+
+  </div><!-- /page-area -->
+</div><!-- /main-content -->
+
+<!-- ══ TOAST ══════════════════════════════════ -->
+<div id="toast-container"></div>
+
+<!-- ══════════ MODALS ═══════════════════════ -->
+
+<!-- GUEST MODAL -->
+<div class="modal-overlay" id="guest-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="guest-modal-title">Add Guest</h3>
+      <p>Enter guest information</p>
+      <button class="modal-close" onclick="closeModal('guest-modal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="guest-edit-id">
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input class="form-control" type="text" id="guest-name" placeholder="e.g. Maria Santos">
+      </div>
+      <div class="form-group">
+        <label>Category *</label>
+        <select class="form-control" id="guest-category">
+          <option value="Family">Family</option>
+          <option value="Friends">Friends</option>
+          <option value="Principal Sponsor">Principal Sponsor</option>
+          <option value="Secondary Sponsor">Secondary Sponsor</option>
+          <option value="Special Guest">Special Guest</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('guest-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveGuest()"><i class="fa-solid fa-check"></i> Save Guest</button>
+    </div>
+  </div>
+</div>
+
+<!-- TASK MODAL -->
+<div class="modal-overlay" id="task-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="task-modal-title">Add Task</h3>
+      <p>Fill in task details</p>
+      <button class="modal-close" onclick="closeModal('task-modal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="task-edit-id">
+      <div class="form-group">
+        <label>Task Name *</label>
+        <input class="form-control" type="text" id="task-name" placeholder="e.g. Book the venue">
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea class="form-control" id="task-desc" placeholder="Brief description…"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Status</label>
+          <select class="form-control" id="task-status">
+            <option value="Not Started">Not Started</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Target Date</label>
+          <input class="form-control" type="date" id="task-date">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('task-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveTask()"><i class="fa-solid fa-check"></i> Save Task</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKLIST MODAL -->
+<div class="modal-overlay" id="checklist-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="checklist-modal-title">Add Checklist Item</h3>
+      <p>Add an item to your wedding checklist</p>
+      <button class="modal-close" onclick="closeModal('checklist-modal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="cl-edit-id">
+      <div class="form-group">
+        <label>Item Name *</label>
+        <input class="form-control" type="text" id="cl-name" placeholder="e.g. Book photographer">
+      </div>
+      <div class="form-group">
+        <label>Notes / Details</label>
+        <textarea class="form-control" id="cl-desc" placeholder="Any notes about this item…"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select class="form-control" id="cl-category">
+          <option value="Venue">Venue</option>
+          <option value="Catering">Catering</option>
+          <option value="Attire">Attire</option>
+          <option value="Photography">Photography</option>
+          <option value="Decor">Décor</option>
+          <option value="Logistics">Logistics</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('checklist-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveChecklist()"><i class="fa-solid fa-check"></i> Save Item</button>
+    </div>
+  </div>
+</div>
+
+<!-- EXPENSE MODAL -->
+<div class="modal-overlay" id="expense-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="expense-modal-title">Add Expense</h3>
+      <p>Log expense and supplier information</p>
+      <button class="modal-close" onclick="closeModal('expense-modal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="expense-edit-id">
+      <div class="form-group">
+        <label>Expense Name *</label>
+        <input class="form-control" type="text" id="expense-name" placeholder="e.g. Floral Arrangements">
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea class="form-control" id="expense-desc" placeholder="Details about this expense…"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Cost (₱) *</label>
+        <input class="form-control" type="number" id="expense-cost" placeholder="0.00" min="0" step="0.01">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Supplier Name</label>
+          <input class="form-control" type="text" id="expense-supplier" placeholder="e.g. Blooms & Co.">
+        </div>
+        <div class="form-group">
+          <label>Supplier Contact</label>
+          <input class="form-control" type="text" id="expense-contact" placeholder="09XX-XXX-XXXX">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('expense-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveExpense()"><i class="fa-solid fa-check"></i> Save Expense</button>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRAM MODAL -->
+<div class="modal-overlay" id="program-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="program-modal-title">Add Activity</h3>
+      <p>Schedule a program activity</p>
+      <button class="modal-close" onclick="closeModal('program-modal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="program-edit-id">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Time (HH:MM)</label>
+          <input class="form-control" type="text" id="program-time" placeholder="e.g. 02:30" maxlength="5">
+          <div class="form-hint">Use 01–12 format</div>
+        </div>
+        <div class="form-group">
+          <label>AM / PM</label>
+          <select class="form-control" id="program-ampm">
+            <option value="AM">AM</option>
+            <option value="PM">PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Activity / Description *</label>
+        <textarea class="form-control" id="program-desc" placeholder="e.g. Bride's grand entrance"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('program-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveProgram()"><i class="fa-solid fa-check"></i> Save Activity</button>
+    </div>
+  </div>
+</div>
+
+<!-- VENDOR MODAL -->
+<div class="modal-overlay" id="vendor-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="vendor-modal-title">Add Vendor</h3>
+      <p>Enter vendor / supplier details</p>
+      <button class="modal-close" onclick="closeModal('vendor-modal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="vendor-edit-id">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Supplier / Vendor Name *</label>
+          <input class="form-control" type="text" id="vendor-name" placeholder="e.g. Blooms & Co.">
+        </div>
+        <div class="form-group">
+          <label>Product / Service *</label>
+          <input class="form-control" type="text" id="vendor-product" placeholder="e.g. Floral Arrangements">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Quoted Price (₱)</label>
+          <input class="form-control" type="number" id="vendor-price" placeholder="0.00" min="0" step="0.01">
+        </div>
+        <div class="form-group">
+          <label>Location</label>
+          <input class="form-control" type="text" id="vendor-location" placeholder="e.g. Makati, Metro Manila">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Contact Number</label>
+          <input class="form-control" type="text" id="vendor-contact" placeholder="09XX-XXX-XXXX">
+        </div>
+        <div class="form-group">
+          <label>FB Page / Website</label>
+          <input class="form-control" type="text" id="vendor-link" placeholder="https://...">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('vendor-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveVendor()"><i class="fa-solid fa-check"></i> Save Vendor</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ JAVASCRIPT ═══════════════════ -->
+<script>
+// ═══════════════════════════════════════════════
+// DATA STORE
+// ═══════════════════════════════════════════════
+const DB_KEY = 'weddingPlannerDB_v2';
+let db = {
+  guests: [], tasks: [], checklist: [], expenses: [], program: [], vendors: [],
+  tableAssignments: {}, numTables: 5
+};
+let nextId = { guests:1, tasks:1, checklist:1, expenses:1, program:1, vendors:1 };
+
+let guestPage = 1;
+const PER_PAGE = 15;
+let guestFilter = '';
+let taskFilter = '';
+let clFilter = '';
+let vendorFilter = '';
+
+// ── PERSISTENCE ────────────────────────────────
+function persist() {
+  showSaving();
+  try {
+    localStorage.setItem(DB_KEY, JSON.stringify({ db, nextId }));
+    setTimeout(showSaved, 600);
+  } catch(e) { showSaveError(); }
+}
+
+function loadDB() {
+  try {
+    const raw = localStorage.getItem(DB_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      db = { ...db, ...parsed.db };
+      nextId = { ...nextId, ...parsed.nextId };
+      if (db.numTables) document.getElementById('num-tables').value = db.numTables;
+    }
+  } catch(e) {}
+}
+
+function showSaving() {
+  const dot = document.getElementById('save-dot');
+  const txt = document.getElementById('save-status-text');
+  dot.className = 'save-dot saving';
+  txt.textContent = 'Saving…';
+}
+function showSaved() {
+  const dot = document.getElementById('save-dot');
+  const txt = document.getElementById('save-status-text');
+  dot.className = 'save-dot';
+  txt.textContent = 'All saved · ' + new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+}
+function showSaveError() {
+  const dot = document.getElementById('save-dot');
+  const txt = document.getElementById('save-status-text');
+  dot.className = 'save-dot error';
+  txt.textContent = 'Save failed';
+}
+
+// ── TOAST ──────────────────────────────────────
+function toast(msg, type='success') {
+  const tc = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  const icon = type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation';
+  t.innerHTML = `<i class="fa-solid ${icon} ti"></i> ${msg}`;
+  tc.appendChild(t);
+  setTimeout(() => t.remove(), 3200);
+}
+
+// ── TABS ───────────────────────────────────────
+const tabTitles = {
+  guests: ['Guest', 'List'],
+  tasks: ['To-Do', 'Tasks'],
+  checklist: ['Wedding', 'Checklist'],
+  expenses: ['Expenses &amp;', 'Suppliers'],
+  program: ['Program', 'Planner'],
+  vendors: ['Vendors &amp;', 'Suppliers'],
+};
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+  const [a,b2] = tabTitles[name];
+  document.getElementById('topbar-title').innerHTML = `${a} <span>${b2}</span>`;
+  if (name === 'guests') { renderGuests(); renderTableOrganizer(); }
+  if (name === 'tasks') renderTasks();
+  if (name === 'checklist') renderChecklist();
+  if (name === 'expenses') renderExpenses();
+  if (name === 'program') renderProgram();
+  if (name === 'vendors') renderVendors();
+}
+
+// ── MODALS ─────────────────────────────────────
+function openModal(id) {
+  const m = document.getElementById(id);
+  m.classList.add('open');
+  setTimeout(() => m.querySelector('input:not([type=hidden]),textarea')?.focus(), 80);
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  resetModalForms(id);
+}
+function resetModalForms(id) {
+  const el = document.getElementById(id);
+  el.querySelectorAll('input:not([type=hidden])').forEach(f => f.value = '');
+  el.querySelectorAll('textarea').forEach(f => f.value = '');
+  el.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+  el.querySelectorAll('[type=hidden]').forEach(h => h.value = '');
+}
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', e => { if(e.target===o) o.classList.remove('open'), resetModalForms(o.id); });
+});
+document.addEventListener('keydown', e => {
+  if(e.key==='Escape') document.querySelectorAll('.modal-overlay.open').forEach(o => { o.classList.remove('open'); resetModalForms(o.id); });
+});
+
+// ── HELPERS ─────────────────────────────────────
+function esc(s) { return s?String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'):''; }
+function fmtDate(d) {
+  if(!d) return '—';
+  try { const [y,m,day]=d.split('-'); const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return `${mo[parseInt(m)-1]} ${parseInt(day)}, ${y}`; }
+  catch{return d;}
+}
+function fmtPeso(n) { return '₱ '+(n||0).toLocaleString('en-PH',{minimumFractionDigits:2}); }
+function updateBadges() {
+  document.getElementById('badge-guests').textContent = db.guests.length;
+  document.getElementById('badge-tasks').textContent = db.tasks.filter(t=>t.status!=='Completed'&&t.status!=='Cancelled').length;
+  document.getElementById('badge-checklist').textContent = db.checklist.filter(c=>!c.checked).length;
+  document.getElementById('badge-expenses').textContent = db.expenses.length;
+  document.getElementById('badge-program').textContent = db.program.length;
+  document.getElementById('badge-vendors').textContent = db.vendors.length;
+}
+
+// ═══════════════════════════════════════════════
+// GUESTS
+// ═══════════════════════════════════════════════
+function catBadge(cat) {
+  const map={Family:'badge-family',Friends:'badge-friends','Principal Sponsor':'badge-principal','Secondary Sponsor':'badge-secondary','Special Guest':'badge-special'};
+  return `<span class="badge ${map[cat]||''}">${esc(cat)}</span>`;
+}
+
+function searchGuests(q) { guestFilter=q.toLowerCase(); guestPage=1; renderGuests(); }
+
+function saveGuest() {
+  const name = document.getElementById('guest-name').value.trim();
+  const cat  = document.getElementById('guest-category').value;
+  const eid  = document.getElementById('guest-edit-id').value;
+  if(!name) { toast('Please enter a guest name.','error'); return; }
+  if(eid) {
+    const g = db.guests.find(x=>x.id==eid);
+    if(g) { g.name=name; g.category=cat; }
+    toast('Guest updated!');
+  } else {
+    db.guests.push({id:nextId.guests++, name, category:cat});
+    toast('Guest added!');
+  }
+  persist(); closeModal('guest-modal'); renderGuests(); renderTableOrganizer(); updateBadges();
+}
+
+function editGuest(id) {
+  const g = db.guests.find(x=>x.id===id); if(!g) return;
+  document.getElementById('guest-modal-title').textContent='Edit Guest';
+  document.getElementById('guest-edit-id').value=id;
+  document.getElementById('guest-name').value=g.name;
+  document.getElementById('guest-category').value=g.category;
+  openModal('guest-modal');
+}
+
+function deleteGuest(id) {
+  if(!confirm('Remove this guest?')) return;
+  db.guests=db.guests.filter(x=>x.id!==id);
+  delete db.tableAssignments[id];
+  persist(); renderGuests(); renderTableOrganizer(); updateBadges();
+  toast('Guest removed.');
+}
+
+function renderGuests() {
+  const filtered = guestFilter ? db.guests.filter(g=>g.name.toLowerCase().includes(guestFilter)||g.category.toLowerCase().includes(guestFilter)) : db.guests;
+  const total=filtered.length, totalPages=Math.max(1,Math.ceil(total/PER_PAGE));
+  if(guestPage>totalPages) guestPage=totalPages;
+  const start=(guestPage-1)*PER_PAGE;
+  const page=filtered.slice(start,start+PER_PAGE);
+
+  // stats
+  document.getElementById('stat-total').textContent=db.guests.length;
+  document.getElementById('stat-family').textContent=db.guests.filter(g=>g.category==='Family').length;
+  document.getElementById('stat-friends').textContent=db.guests.filter(g=>g.category==='Friends').length;
+  document.getElementById('stat-sponsors').textContent=db.guests.filter(g=>g.category.includes('Sponsor')).length;
+  document.getElementById('stat-special').textContent=db.guests.filter(g=>g.category==='Special Guest').length;
+  document.getElementById('stat-seated').textContent=Object.keys(db.tableAssignments).filter(id=>db.guests.find(g=>g.id==id)).length;
+
+  const tbody=document.getElementById('guest-tbody');
+  if(!page.length) {
+    tbody.innerHTML=`<tr><td colspan="5" style="text-align:center;padding:40px;color:var(--text-muted);font-size:0.82rem">${guestFilter?'No results found.':'No guests added yet.'}</td></tr>`;
+  } else {
+    tbody.innerHTML=page.map((g,i)=>{
+      const tbl=db.tableAssignments[g.id]||'—';
+      return `<tr style="cursor:default">
+        <td class="td-muted">${start+i+1}</td>
+        <td><strong style="font-weight:400">${esc(g.name)}</strong></td>
+        <td>${catBadge(g.category)}</td>
+        <td style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--deep-rose)">${tbl}</td>
+        <td><div class="td-actions">
+          <button class="btn btn-ghost btn-sm btn-icon" onclick="editGuest(${g.id})" title="Edit"><i class="fa-solid fa-pen"></i></button>
+          <button class="btn btn-sm" style="background:#fde8e8;color:#9a2020" onclick="deleteGuest(${g.id})" title="Delete"><i class="fa-solid fa-trash"></i></button>
+        </div></td>
+      </tr>`;
+    }).join('');
+  }
+
+  // pagination
+  const pg=document.getElementById('guest-pagination');
+  if(totalPages<=1){pg.innerHTML='';return;}
+  let h=`<span class="pg-info">Page ${guestPage} of ${totalPages}</span>`;
+  h+=`<button class="pg-btn" onclick="changePage(${guestPage-1})" ${guestPage===1?'disabled':''}>‹</button>`;
+  const range=[];
+  for(let p=1;p<=totalPages;p++) {
+    if(p===1||p===totalPages||Math.abs(p-guestPage)<=1) range.push(p);
+    else if(range[range.length-1]!=='…') range.push('…');
+  }
+  range.forEach(p=>{
+    if(p==='…') h+=`<span class="pg-btn" style="cursor:default;opacity:.5">…</span>`;
+    else h+=`<button class="pg-btn ${p===guestPage?'active':''}" onclick="changePage(${p})">${p}</button>`;
+  });
+  h+=`<button class="pg-btn" onclick="changePage(${guestPage+1})" ${guestPage===totalPages?'disabled':''}>›</button>`;
+  pg.innerHTML=h;
+}
+
+function changePage(p){
+  const total=db.guests.filter(g=>!guestFilter||g.name.toLowerCase().includes(guestFilter)).length;
+  const tp=Math.max(1,Math.ceil(total/PER_PAGE));
+  if(p<1||p>tp)return; guestPage=p; renderGuests();
+}
+
+// ── TABLE ORGANIZER ──────────────────────────────
+function renderTableOrganizer() {
+  const n=parseInt(document.getElementById('num-tables').value)||5;
+  db.numTables=n; persist();
+  const MAX=8, grid=document.getElementById('tables-grid');
+  const occ={};
+  for(let t=1;t<=n;t++) occ[t]=[];
+  for(const [gId,tNum] of Object.entries(db.tableAssignments)) {
+    const g=db.guests.find(x=>x.id==gId);
+    if(g&&tNum>=1&&tNum<=n) occ[tNum].push(g);
+  }
+  const unassigned=db.guests.filter(g=>!db.tableAssignments[g.id]||db.tableAssignments[g.id]>n);
+  grid.innerHTML='';
+  for(let t=1;t<=n;t++){
+    const guests=occ[t];
+    const slots=Array.from({length:MAX},(_,i)=>guests[i]||null);
+    const card=document.createElement('div');
+    card.className='table-org-card';
+    const full=guests.length>=MAX;
+    card.innerHTML=`
+      <div class="table-org-header">
+        <span>Table ${t}</span>
+        <span class="table-cap-badge">${guests.length}/${MAX}</span>
+      </div>
+      <div class="table-org-body">
+        ${slots.map(g=>g
+          ? `<div class="seat-row"><span class="seat-name-text">${esc(g.name)}</span><button class="unassign-btn" onclick="unassignGuest(${g.id})" title="Remove"><i class="fa-solid fa-xmark"></i></button></div>`
+          : `<div class="seat-row"><span class="seat-empty-text">Empty seat</span>${!full&&unassigned.length?`<select class="assign-sel" onchange="assignGuest(this.value,${t});this.value=''"><option value="">Assign…</option>${unassigned.map(u=>`<option value="${u.id}">${esc(u.name)}</option>`).join('')}</select>`:''}
+          </div>`
+        ).join('')}
+      </div>`;
+    grid.appendChild(card);
+  }
+}
+
+function assignGuest(gId,tNum){
+  if(!gId)return;
+  const occ=Object.values(db.tableAssignments).filter(t=>t===tNum).length;
+  if(occ>=8){toast('This table is full (8 max).','error');return;}
+  db.tableAssignments[gId]=tNum;
+  persist(); renderGuests(); renderTableOrganizer(); updateBadges();
+  toast('Guest assigned to table!');
+}
+function unassignGuest(gId){
+  delete db.tableAssignments[gId];
+  persist(); renderGuests(); renderTableOrganizer(); updateBadges();
+}
+
+// ═══════════════════════════════════════════════
+// TASKS
+// ═══════════════════════════════════════════════
+function statusBadge(s){
+  const m={'Not Started':'badge-not-started','In Progress':'badge-in-progress','Completed':'badge-completed','Cancelled':'badge-cancelled'};
+  return `<span class="badge ${m[s]||''}">${esc(s)}</span>`;
+}
+function filterTasks(val){taskFilter=val;renderTasks();}
+
+function saveTask(){
+  const name=document.getElementById('task-name').value.trim();
+  const desc=document.getElementById('task-desc').value.trim();
+  const status=document.getElementById('task-status').value;
+  const date=document.getElementById('task-date').value;
+  const eid=document.getElementById('task-edit-id').value;
+  if(!name){toast('Please enter a task name.','error');return;}
+  if(eid){
+    const t=db.tasks.find(x=>x.id==eid);
+    if(t){t.name=name;t.desc=desc;t.status=status;t.date=date;}
+    toast('Task updated!');
+  } else {
+    db.tasks.push({id:nextId.tasks++,name,desc,status,date});
+    toast('Task added!');
+  }
+  persist();closeModal('task-modal');renderTasks();updateBadges();
+}
+
+function editTask(id){
+  const t=db.tasks.find(x=>x.id===id);if(!t)return;
+  document.getElementById('task-modal-title').textContent='Edit Task';
+  document.getElementById('task-edit-id').value=id;
+  document.getElementById('task-name').value=t.name;
+  document.getElementById('task-desc').value=t.desc;
+  document.getElementById('task-status').value=t.status;
+  document.getElementById('task-date').value=t.date;
+  openModal('task-modal');
+}
+function deleteTask(id){
+  if(!confirm('Delete this task?'))return;
+  db.tasks=db.tasks.filter(x=>x.id!==id);
+  persist();renderTasks();updateBadges();toast('Task deleted.');
+}
+
+function renderTasks(){
+  const filtered=taskFilter?db.tasks.filter(t=>t.status===taskFilter):db.tasks;
+  const tbody=document.getElementById('task-tbody');
+  const empty=document.getElementById('task-empty');
+  if(!filtered.length){tbody.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+  tbody.innerHTML=filtered.map((t,i)=>`
+    <tr>
+      <td class="td-muted">${i+1}</td>
+      <td><strong style="font-weight:400">${esc(t.name)}</strong></td>
+      <td style="color:var(--text-muted);font-size:0.78rem;max-width:200px">${esc(t.desc)}</td>
+      <td>${statusBadge(t.status)}</td>
+      <td style="font-size:0.8rem">${fmtDate(t.date)}</td>
+      <td><div class="td-actions">
+        <button class="btn btn-ghost btn-sm btn-icon" onclick="editTask(${t.id})"><i class="fa-solid fa-pen"></i></button>
+        <button class="btn btn-sm" style="background:#fde8e8;color:#9a2020" onclick="deleteTask(${t.id})"><i class="fa-solid fa-trash"></i></button>
+      </div></td>
+    </tr>`).join('');
+}
+
+// ═══════════════════════════════════════════════
+// CHECKLIST
+// ═══════════════════════════════════════════════
+function filterChecklist(val,btn){
+  clFilter=val;
+  document.querySelectorAll('.filter-pill').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  renderChecklist();
+}
+
+function saveChecklist(){
+  const name=document.getElementById('cl-name').value.trim();
+  const desc=document.getElementById('cl-desc').value.trim();
+  const cat=document.getElementById('cl-category').value;
+  const eid=document.getElementById('cl-edit-id').value;
+  if(!name){toast('Please enter an item name.','error');return;}
+  if(eid){
+    const c=db.checklist.find(x=>x.id==eid);
+    if(c){c.name=name;c.desc=desc;c.category=cat;}
+    toast('Checklist item updated!');
+  } else {
+    db.checklist.push({id:nextId.checklist++,name,desc,category:cat,checked:false});
+    toast('Item added to checklist!');
+  }
+  persist();closeModal('checklist-modal');renderChecklist();updateBadges();
+}
+
+function toggleChecklist(id){
+  const c=db.checklist.find(x=>x.id===id);
+  if(c){c.checked=!c.checked; persist(); renderChecklist(); updateBadges();}
+}
+function editChecklist(id){
+  const c=db.checklist.find(x=>x.id===id);if(!c)return;
+  document.getElementById('checklist-modal-title').textContent='Edit Item';
+  document.getElementById('cl-edit-id').value=id;
+  document.getElementById('cl-name').value=c.name;
+  document.getElementById('cl-desc').value=c.desc;
+  document.getElementById('cl-category').value=c.category;
+  openModal('checklist-modal');
+}
+function deleteChecklist(id){
+  if(!confirm('Delete this item?'))return;
+  db.checklist=db.checklist.filter(x=>x.id!==id);
+  persist();renderChecklist();updateBadges();toast('Item deleted.');
+}
+
+function renderChecklist(){
+  let filtered=db.checklist;
+  if(clFilter==='Pending') filtered=filtered.filter(c=>!c.checked);
+  else if(clFilter==='Done') filtered=filtered.filter(c=>c.checked);
+  else if(clFilter) filtered=filtered.filter(c=>c.category===clFilter);
+
+  const total=db.checklist.length, done=db.checklist.filter(c=>c.checked).length;
+  const pct=total?Math.round(done/total*100):0;
+  document.getElementById('cl-pct').textContent=pct+'%';
+  document.getElementById('cl-bar').style.width=pct+'%';
+  document.getElementById('cl-label').textContent=`${done} of ${total} done`;
+
+  const container=document.getElementById('checklist-container');
+  const empty=document.getElementById('checklist-empty');
+  if(!filtered.length){container.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+  container.innerHTML=filtered.map(c=>`
+    <div class="checklist-item ${c.checked?'checked':''}" id="cli-${c.id}">
+      <input class="checklist-checkbox" type="checkbox" ${c.checked?'checked':''} onchange="toggleChecklist(${c.id})">
+      <div class="checklist-content">
+        <div class="checklist-name">${esc(c.name)}</div>
+        ${c.desc?`<div class="checklist-desc">${esc(c.desc)}</div>`:''}
+        <div class="checklist-category"><i class="fa-solid fa-tag" style="font-size:0.5rem"></i> ${esc(c.category)}</div>
+      </div>
+      <div class="checklist-actions">
+        <button class="btn btn-ghost btn-sm btn-icon" onclick="editChecklist(${c.id})"><i class="fa-solid fa-pen"></i></button>
+        <button class="btn btn-sm btn-icon" style="background:#fde8e8;color:#9a2020" onclick="deleteChecklist(${c.id})"><i class="fa-solid fa-trash"></i></button>
+      </div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════
+// EXPENSES
+// ═══════════════════════════════════════════════
+function saveExpense(){
+  const name=document.getElementById('expense-name').value.trim();
+  const desc=document.getElementById('expense-desc').value.trim();
+  const cost=parseFloat(document.getElementById('expense-cost').value)||0;
+  const supplier=document.getElementById('expense-supplier').value.trim();
+  const contact=document.getElementById('expense-contact').value.trim();
+  const eid=document.getElementById('expense-edit-id').value;
+  if(!name){toast('Please enter an expense name.','error');return;}
+  if(eid){
+    const e=db.expenses.find(x=>x.id==eid);
+    if(e){e.name=name;e.desc=desc;e.cost=cost;e.supplier=supplier;e.contact=contact;}
+    toast('Expense updated!');
+  } else {
+    db.expenses.push({id:nextId.expenses++,name,desc,cost,supplier,contact});
+    toast('Expense added!');
+  }
+  persist();closeModal('expense-modal');renderExpenses();updateBadges();
+}
+
+function editExpense(id){
+  const e=db.expenses.find(x=>x.id===id);if(!e)return;
+  document.getElementById('expense-modal-title').textContent='Edit Expense';
+  document.getElementById('expense-edit-id').value=id;
+  document.getElementById('expense-name').value=e.name;
+  document.getElementById('expense-desc').value=e.desc;
+  document.getElementById('expense-cost').value=e.cost;
+  document.getElementById('expense-supplier').value=e.supplier;
+  document.getElementById('expense-contact').value=e.contact;
+  openModal('expense-modal');
+}
+function deleteExpense(id){
+  if(!confirm('Delete this expense?'))return;
+  db.expenses=db.expenses.filter(x=>x.id!==id);
+  persist();renderExpenses();updateBadges();toast('Expense deleted.');
+}
+
+function renderExpenses(){
+  const tbody=document.getElementById('expense-tbody');
+  const empty=document.getElementById('expense-empty');
+  const total=db.expenses.reduce((s,e)=>s+(e.cost||0),0);
+  document.getElementById('expense-total').textContent=fmtPeso(total);
+  if(!db.expenses.length){tbody.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+  tbody.innerHTML=db.expenses.map((e,i)=>`
+    <tr>
+      <td class="td-muted">${i+1}</td>
+      <td><strong style="font-weight:400">${esc(e.name)}</strong></td>
+      <td style="color:var(--text-muted);font-size:0.78rem;max-width:180px">${esc(e.desc)}</td>
+      <td style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--deep-rose)">${fmtPeso(e.cost)}</td>
+      <td>${esc(e.supplier)}</td>
+      <td style="font-size:0.78rem;color:var(--text-muted)">${esc(e.contact)}</td>
+      <td><div class="td-actions">
+        <button class="btn btn-ghost btn-sm btn-icon" onclick="editExpense(${e.id})"><i class="fa-solid fa-pen"></i></button>
+        <button class="btn btn-sm btn-icon" style="background:#fde8e8;color:#9a2020" onclick="deleteExpense(${e.id})"><i class="fa-solid fa-trash"></i></button>
+      </div></td>
+    </tr>`).join('');
+}
+
+// ═══════════════════════════════════════════════
+// PROGRAM
+// ═══════════════════════════════════════════════
+function saveProgram(){
+  const timeRaw=document.getElementById('program-time').value.trim();
+  const ampm=document.getElementById('program-ampm').value;
+  const desc=document.getElementById('program-desc').value.trim();
+  const eid=document.getElementById('program-edit-id').value;
+  if(!timeRaw||!desc){toast('Please fill in all fields.','error');return;}
+  if(!/^\d{1,2}:\d{2}$/.test(timeRaw)){toast('Use HH:MM format (e.g. 02:30).','error');return;}
+  const [hh,mm]=timeRaw.split(':').map(Number);
+  if(hh<1||hh>12||mm<0||mm>59){toast('Invalid time values.','error');return;}
+  const timeStr=`${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')} ${ampm}`;
+  const sortKey=(ampm==='AM'?0:12)*60+(hh===12?0:hh)*60+mm;
+  if(eid){
+    const p=db.program.find(x=>x.id==eid);
+    if(p){p.time=timeStr;p.sortKey=sortKey;p.desc=desc;}
+    toast('Activity updated!');
+  } else {
+    db.program.push({id:nextId.program++,time:timeStr,sortKey,desc});
+    toast('Activity added!');
+  }
+  db.program.sort((a,b)=>a.sortKey-b.sortKey);
+  persist();closeModal('program-modal');renderProgram();updateBadges();
+}
+
+function editProgram(id){
+  const p=db.program.find(x=>x.id===id);if(!p)return;
+  document.getElementById('program-modal-title').textContent='Edit Activity';
+  document.getElementById('program-edit-id').value=id;
+  const parts=p.time.split(' ');
+  document.getElementById('program-time').value=parts[0];
+  document.getElementById('program-ampm').value=parts[1];
+  document.getElementById('program-desc').value=p.desc;
+  openModal('program-modal');
+}
+function deleteProgram(id){
+  if(!confirm('Remove this activity?'))return;
+  db.program=db.program.filter(x=>x.id!==id);
+  persist();renderProgram();updateBadges();toast('Activity removed.');
+}
+
+function renderProgram(){
+  const tl=document.getElementById('program-timeline');
+  const empty=document.getElementById('program-empty');
+  if(!db.program.length){tl.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+  tl.innerHTML=db.program.map(p=>`
+    <div class="timeline-item">
+      <div class="timeline-time">${esc(p.time)}</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-body">
+        <div class="timeline-desc">${esc(p.desc)}</div>
+        <div class="timeline-actions">
+          <button class="btn btn-ghost btn-sm" onclick="editProgram(${p.id})"><i class="fa-solid fa-pen"></i> Edit</button>
+          <button class="btn btn-sm" style="background:#fde8e8;color:#9a2020" onclick="deleteProgram(${p.id})"><i class="fa-solid fa-trash"></i> Remove</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════
+// VENDORS
+// ═══════════════════════════════════════════════
+function searchVendors(q){vendorFilter=q.toLowerCase();renderVendors();}
+
+function saveVendor(){
+  const name=document.getElementById('vendor-name').value.trim();
+  const product=document.getElementById('vendor-product').value.trim();
+  const price=parseFloat(document.getElementById('vendor-price').value)||0;
+  const location=document.getElementById('vendor-location').value.trim();
+  const contact=document.getElementById('vendor-contact').value.trim();
+  const link=document.getElementById('vendor-link').value.trim();
+  const eid=document.getElementById('vendor-edit-id').value;
+  if(!name||!product){toast('Please fill in name and product.','error');return;}
+  if(eid){
+    const v=db.vendors.find(x=>x.id==eid);
+    if(v){v.name=name;v.product=product;v.price=price;v.location=location;v.contact=contact;v.link=link;}
+    toast('Vendor updated!');
+  } else {
+    db.vendors.push({id:nextId.vendors++,name,product,price,location,contact,link});
+    toast('Vendor added!');
+  }
+  persist();closeModal('vendor-modal');renderVendors();updateBadges();
+}
+
+function editVendor(id){
+  const v=db.vendors.find(x=>x.id===id);if(!v)return;
+  document.getElementById('vendor-modal-title').textContent='Edit Vendor';
+  document.getElementById('vendor-edit-id').value=id;
+  document.getElementById('vendor-name').value=v.name;
+  document.getElementById('vendor-product').value=v.product;
+  document.getElementById('vendor-price').value=v.price;
+  document.getElementById('vendor-location').value=v.location;
+  document.getElementById('vendor-contact').value=v.contact;
+  document.getElementById('vendor-link').value=v.link;
+  openModal('vendor-modal');
+}
+function deleteVendor(id){
+  if(!confirm('Delete this vendor?'))return;
+  db.vendors=db.vendors.filter(x=>x.id!==id);
+  persist();renderVendors();updateBadges();toast('Vendor deleted.');
+}
+
+function renderVendors(){
+  const filtered=vendorFilter?db.vendors.filter(v=>v.name.toLowerCase().includes(vendorFilter)||v.product.toLowerCase().includes(vendorFilter)||v.location.toLowerCase().includes(vendorFilter)):db.vendors;
+  const grid=document.getElementById('vendor-grid');
+  const empty=document.getElementById('vendor-empty');
+  if(!filtered.length){grid.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+  grid.innerHTML=filtered.map(v=>`
+    <div class="vendor-card">
+      <div class="vendor-card-top">
+        <div class="vendor-name">${esc(v.name)}</div>
+        <div class="vendor-product">${esc(v.product)}</div>
+      </div>
+      <div class="vendor-card-body">
+        <div class="vendor-detail"><i class="fa-solid fa-peso-sign vendor-detail-icon"></i><div class="vendor-detail-text vendor-price">${fmtPeso(v.price)}</div></div>
+        ${v.location?`<div class="vendor-detail"><i class="fa-solid fa-location-dot vendor-detail-icon"></i><div class="vendor-detail-text">${esc(v.location)}</div></div>`:''}
+        ${v.contact?`<div class="vendor-detail"><i class="fa-solid fa-phone vendor-detail-icon"></i><div class="vendor-detail-text">${esc(v.contact)}</div></div>`:''}
+        ${v.link?`<div class="vendor-detail"><i class="fa-solid fa-link vendor-detail-icon"></i><div class="vendor-detail-text"><a href="${esc(v.link)}" target="_blank" rel="noopener">${esc(v.link.replace(/^https?:\/\//,'').substring(0,30))}${v.link.length>35?'…':''}</a></div></div>`:''}
+      </div>
+      <div class="vendor-card-footer">
+        <button class="btn btn-ghost btn-sm" onclick="editVendor(${v.id})"><i class="fa-solid fa-pen"></i> Edit</button>
+        <button class="btn btn-sm" style="background:#fde8e8;color:#9a2020" onclick="deleteVendor(${v.id})"><i class="fa-solid fa-trash"></i> Delete</button>
+      </div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════
+// EXPORT TO EXCEL
+// ═══════════════════════════════════════════════
+function exportToExcel(){
+  const wb=XLSX.utils.book_new();
+
+  // Guests
+  const gR=[['#','Guest Name','Category','Table Number']];
+  db.guests.forEach((g,i)=>gR.push([i+1,g.name,g.category,db.tableAssignments[g.id]||'']));
+  const wsG=XLSX.utils.aoa_to_sheet(gR);
+  wsG['!cols']=[{wch:5},{wch:32},{wch:22},{wch:14}];
+  XLSX.utils.book_append_sheet(wb,wsG,'Guest List');
+
+  // Table Assignments
+  const tR=[['Table','Guest Name','Category']];
+  for(let t=1;t<=db.numTables;t++){
+    const s=db.guests.filter(g=>db.tableAssignments[g.id]===t);
+    if(!s.length) tR.push([`Table ${t}`,'(empty)','']);
+    else s.forEach(g=>tR.push([`Table ${t}`,g.name,g.category]));
+  }
+  const wsT=XLSX.utils.aoa_to_sheet(tR);
+  wsT['!cols']=[{wch:14},{wch:32},{wch:22}];
+  XLSX.utils.book_append_sheet(wb,wsT,'Table Assignments');
+
+  // Tasks
+  const tkR=[['#','Task Name','Description','Status','Target Date']];
+  db.tasks.forEach((t,i)=>tkR.push([i+1,t.name,t.desc,t.status,t.date]));
+  const wsTk=XLSX.utils.aoa_to_sheet(tkR);
+  wsTk['!cols']=[{wch:5},{wch:28},{wch:42},{wch:16},{wch:16}];
+  XLSX.utils.book_append_sheet(wb,wsTk,'To-Do Tasks');
+
+  // Checklist
+  const clR=[['#','Item','Notes','Category','Checked']];
+  db.checklist.forEach((c,i)=>clR.push([i+1,c.name,c.desc,c.category,c.checked?'Yes':'No']));
+  const wsCl=XLSX.utils.aoa_to_sheet(clR);
+  wsCl['!cols']=[{wch:5},{wch:32},{wch:40},{wch:16},{wch:10}];
+  XLSX.utils.book_append_sheet(wb,wsCl,'Checklist');
+
+  // Expenses
+  const exR=[['#','Expense Name','Description','Cost (₱)','Supplier','Contact']];
+  db.expenses.forEach((e,i)=>exR.push([i+1,e.name,e.desc,e.cost,e.supplier,e.contact]));
+  const total=db.expenses.reduce((s,e)=>s+(e.cost||0),0);
+  exR.push(['','TOTAL','',total,'','']);
+  const wsEx=XLSX.utils.aoa_to_sheet(exR);
+  wsEx['!cols']=[{wch:5},{wch:26},{wch:38},{wch:14},{wch:24},{wch:20}];
+  XLSX.utils.book_append_sheet(wb,wsEx,'Expenses & Suppliers');
+
+  // Program
+  const prR=[['#','Time','Activity / Description']];
+  db.program.forEach((p,i)=>prR.push([i+1,p.time,p.desc]));
+  const wsPr=XLSX.utils.aoa_to_sheet(prR);
+  wsPr['!cols']=[{wch:5},{wch:12},{wch:62}];
+  XLSX.utils.book_append_sheet(wb,wsPr,'Program Planner');
+
+  // Vendors
+  const vR=[['#','Vendor Name','Product / Service','Quoted Price (₱)','Location','Contact','FB / Website']];
+  db.vendors.forEach((v,i)=>vR.push([i+1,v.name,v.product,v.price,v.location,v.contact,v.link]));
+  const wsV=XLSX.utils.aoa_to_sheet(vR);
+  wsV['!cols']=[{wch:5},{wch:26},{wch:26},{wch:16},{wch:26},{wch:20},{wch:36}];
+  XLSX.utils.book_append_sheet(wb,wsV,'Vendors & Suppliers');
+
+  XLSX.writeFile(wb,'WeddingPlanner_Database.xlsx');
+  toast('Excel file exported!');
+}
+
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
+loadDB();
+renderGuests();
+renderTableOrganizer();
+updateBadges();
+</script>
+</body>
+</html>
